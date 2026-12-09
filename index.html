@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>薄幸ヒロイン幻想</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="game">
+    <h1>薄幸ヒロイン幻想</h1>
+    <p class="subtitle">あなたの悲劇を完成させてください</p>
+
+    <button id="drawButton">運命の5枚を引く</button>
+
+    <div class="cards-container" id="cardsContainer">
+      <!-- ここに5枚のカードが表示される -->
+    </div>
+    <button id="resultButton" class="hidden">
+      運命を紡ぐ
+    </button>
+
+    <section id="storyResult" class="hidden">
+      <h2 id="storyTitle"></h2>
+      <div id="storyCards"></div>
+      <p class="total-power">
+  TOTAL SCORE：<span id="totalPower">0 pt</span>
+</p>
+<p class="total-rank">
+  RANK：<span id="totalRank"></span>
+</p>
+      <p id="storyText"></p>
+      <button id="againButton">もう一度運命を引く</button>
+    </section>
+  </main>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

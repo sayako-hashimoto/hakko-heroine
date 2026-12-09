@@ -1,0 +1,448 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle, #49304f, #150e20);
+  color: white;
+  font-family: sans-serif;
+  display: grid;
+  place-items: start center;
+}
+
+.game {
+  text-align: center;
+  padding: 20px 20px 30px;;
+}
+
+h1 {
+  color: #f8d9ff;
+  letter-spacing: 0.15em;
+}
+
+.subtitle {
+  color: #d5b8db;
+  margin-bottom: 35px;
+}
+
+.card {
+  width: 260px;
+  height: 380px;
+  margin: 0 auto 30px;
+  perspective: 1000px;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s;
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  inset: 0;
+  border: 3px solid #f7d889;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-shadow: 0 0 25px #e9aaff88;
+}
+
+.card-front {
+  background: linear-gradient(135deg, #9b548f, #352044, #bd8ebc);
+}
+
+.card-back {
+  background: linear-gradient(145deg, #fff0fa, #dca4d9, #8b4d8d);
+  color: #57264f;
+  transform: rotateY(180deg);
+}
+
+.card-rarity {
+  font-size: 24px;
+  color: #ffe9a8;
+}
+
+.card-symbol {
+  font-size: 90px;
+  color: #ffe9bd;
+  text-shadow: 0 0 20px white;
+}
+
+.card h2 {
+  font-family: serif;
+  font-size: 28px;
+}
+
+button {
+  background: linear-gradient(135deg, #f9d8ff, #d69be6);
+  border: 1px solid white;
+  border-radius: 30px;
+  padding: 13px 35px;
+  font-size: 16px;
+  cursor: pointer;
+  color: #49234c;
+}
+
+
+
+/* ホログラム加工 */
+.card-front,
+.card-back {
+  overflow: hidden;
+  position: absolute;
+}
+
+/* キラキラの光 */
+.card-front::before,
+.card-back::before {
+  content: "";
+  position: absolute;
+  inset: -100%;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255,255,255,0.15) 42%,
+    rgba(255,255,255,0.8) 50%,
+    rgba(255,255,255,0.15) 58%,
+    transparent 65%
+  );
+  transform: translateX(-100%);
+  animation: hologram 4s infinite;
+  pointer-events: none;
+}
+
+/* 光が流れる */
+@keyframes hologram {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+/* カードの外側の輝き */
+.card {
+  filter: drop-shadow(0 0 12px #f5baff);
+  transition: filter 0.3s;
+}
+
+.card:hover {
+  filter: drop-shadow(0 0 25px #ffe5ff);
+}
+
+/* レア度の装飾 */
+.card-rarity {
+  text-shadow:
+    0 0 5px white,
+    0 0 15px gold;
+}
+
+
+/* 5枚のカードを並べるエリア */
+.cards-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+/* 新しいカードのサイズ */
+.playing-card {
+  width: 180px;
+  height: 270px;
+  perspective: 1000px;
+}
+
+/* カードの表面・裏面 */
+.playing-card .card-front,
+.playing-card .card-back {
+  border: 3px solid #f7d889;
+  border-radius: 18px;
+  box-shadow: 0 0 25px #e9aaff88;
+  padding: 15px;
+}
+
+/* カードの表 */
+.playing-card .card-front {
+  background: linear-gradient(135deg, #9b548f, #352044, #bd8ebc);
+  color: white;
+}
+
+/* カードの裏 */
+.playing-card .card-back {
+  background: linear-gradient(145deg, #fff0fa, #dca4d9, #8b4d8d);
+  color: #57264f;
+}
+
+/* カード名 */
+.playing-card h2 {
+  font-family: serif;
+  font-size: 21px;
+  text-align: center;
+}
+
+/* カードを裏返す動き */
+.playing-card .card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s;
+}
+
+.playing-card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* 表裏のカードを重ねる */
+.playing-card .card-front,
+.playing-card .card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+/* 裏面を最初から反転させておく */
+.playing-card .card-back {
+  transform: rotateY(180deg);
+}
+
+/* 結果ボタン */
+#resultButton {
+  margin-top: 35px;
+  font-size: 18px;
+  padding: 15px 45px;
+  animation: appear 1s ease;
+}
+
+/* 非表示 */
+.hidden {
+  display: none;
+}
+
+/* ふわっと登場 */
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* 結果画面 */
+#storyResult {
+  max-width: 850px;
+  margin: 50px auto 0;
+  padding: 35px;
+  background: rgba(255, 240, 250, 0.1);
+  border: 1px solid #e9b8ef;
+  border-radius: 20px;
+  box-shadow: 0 0 30px #e9aaff55;
+}
+
+#storyTitle {
+  color: #ffe1fa;
+  font-family: serif;
+  font-size: 30px;
+  margin-bottom: 30px;
+}
+
+#storyCards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+#storyCards span {
+  padding: 10px 15px;
+  border: 1px solid #e9b8ef;
+  border-radius: 10px;
+  color: #ffe6fa;
+  background: #49304f;
+}
+
+#storyText {
+  color: #fff0fa;
+  font-family: serif;
+  font-size: 18px;
+  line-height: 2;
+  white-space: pre-line;
+  text-align: left;
+  max-width: 650px;
+  margin: 0 auto 30px;
+}
+
+#againButton {
+  margin-top: 15px;
+}
+
+
+
+/* カードめくり動作の修正 */
+.playing-card {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.playing-card .card-inner {
+  transform: rotateY(0deg);
+  transform-style: preserve-3d;
+}
+
+.playing-card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.playing-card .card-front,
+.playing-card .card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.playing-card .card-back {
+  transform: rotateY(180deg);
+}
+
+/* ランク別の演出 */
+.total-rank {
+  margin-top: 24px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.rank-normal {
+  color: #999;
+}
+
+.rank-sad {
+  color: #9b83a8;
+}
+
+.rank-heroine {
+  color: #d49aaf;
+  text-shadow: 0 0 8px rgba(212, 154, 175, 0.5);
+}
+
+.rank-legend {
+  color: #d6ad54;
+  text-shadow:
+    0 0 8px rgba(255, 215, 100, 0.8),
+    0 0 18px rgba(255, 215, 100, 0.5);
+  animation: legend-glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes legend-glow {
+  from {
+    text-shadow: 0 0 5px rgba(255, 215, 100, 0.4);
+  }
+  to {
+    text-shadow: 0 0 20px rgba(255, 215, 100, 1);
+  }
+}
+
+.playing-card {
+  width: 240px;
+  height: 360px;
+  perspective: 1200px;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.playing-card:focus-visible {
+  outline: 2px solid gold;
+  outline-offset: 5px;
+}
+.playing-card .card-back {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  overflow: hidden;
+  display: block;
+  background: #211426;
+  border: 3px solid #f7d889;
+}
+
+.playing-card .card-back img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.playing-card .card-back small,
+.playing-card .card-back h2,
+.playing-card .card-back p,
+.playing-card .card-back strong {
+  position: relative;
+  z-index: 2;
+}
+
+.playing-card .card-back small {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  color: #ffe9a8;
+  background: #211426cc;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+.playing-card .card-back h2 {
+  position: absolute;
+  bottom: 42px;
+  left: 8px;
+  right: 8px;
+  margin: 0;
+  color: white;
+  font-size: 19px;
+  text-shadow: 0 2px 6px black;
+}
+
+.playing-card .card-back p {
+  display: block;
+  position: absolute;
+  bottom: 12px;
+  left: 10px;
+  right: 10px;
+  margin: 0;
+  color: white;
+  font-size: 11px;
+  line-height: 1.4;
+  text-shadow: 0 1px 4px black;
+}
+
+.playing-card .card-back strong {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  color: #ffe9a8;
+  font-size: 12px;
+}
