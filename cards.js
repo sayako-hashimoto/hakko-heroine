@@ -387,7 +387,7 @@ export const cards = [
   rarity: "SSR",
   power: 200,
   description: "人間より長い時間を生きる、美しいエルフの弓の名手。",
-  image: "images/gothic/forest-archer.webp"
+  image: "images/fantasy/forest-archer.webp"
 },
 {
   id: "gothic_surgeon",
@@ -415,5 +415,88 @@ export const cards = [
   power: 200,
   description: "美貌と古い屋敷と秘密を持つ。財産はない。",
   image: "images/gothic/fallen-noble.webp"
-}
+},
+// 追加の男性カード
+{
+  id: "fantasy_android",
+  name: "アンドロイド",
+  category: "hero",
+  rarity: "SSR",
+  power: 200,
+  description: "人間のようで、人間ではない。心を持つのかさえ分からない、美しい機械人形。",
+  image: "images/fantasy/android.webp"
+},
+{
+  id: "modern_it_president",
+  name: "IT社長",
+  category: "hero",
+  rarity: "SR",
+  power: 100,
+  description: "若くしてIT企業を率いる敏腕社長。仕事の話ばかりしている。",
+  image: "images/modern/it-president.webp"
+},
+{
+  id: "gothic_president_son",
+  name: "裕福なプレイボーイ",
+  category: "hero",
+  rarity: "SR",
+  power: 100,
+  description: "裕福な家庭に生まれ、何不自由なく育った御曹司。",
+  image: "images/modern/president-son.webp"
+},
+{
+  id: "gothic_street_swordsman",
+  name: "街の剣士",
+  category: "hero",
+  rarity: "SR",
+  power: 100,
+  description: "名もない街で剣を振るう青年。特別な称号もないが、その腕は確か。",
+  image: "images/gothic/street-swordsman.webp"
+},
+  // アイテムカード
+  {
+    id: "item_chikuwa",
+    name: "ちくわ",
+    category: "item",
+    rarity: "UR",
+    power: 250,
+    description: "ねりもの。",
+    image: "images/items/legendary-chikuwa.webp"
+  },
+  {
+    id: "item_sports_car",
+    name: "スポーツカー",
+    category: "item",
+    rarity: "R",
+    power: 50,
+    description: "華やかなスポーツカー。彼との相性は未知数。",
+    image: "images/items/sports-car.webp"
+  },
+  {
+    id: "item_shorts",
+    name: "短パン",
+    category: "item",
+    rarity: "R",
+    power: 50,
+    description: "なぜか彼に着せたくなる、謎の短パン。",
+    image: "images/items/shorts.webp"
+  },
+  {
+    id: "item_bouquet",
+    name: "花束",
+    category: "item",
+    rarity: "SSR",
+    power: 200,
+    description: "大切な人に贈る、野の花の花束。",
+    image: "images/items/bouquet.webp"
+  },
+  {
+    id: "item_music_box",
+    name: "オルゴール",
+    category: "item",
+    rarity: "SSR",
+    power: 200,
+    description: "小さな箱を開くと、懐かしく切ない旋律が流れ出す。",
+    image: "images/items/music-box.webp"
+  }
 ];

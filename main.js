@@ -3,10 +3,6 @@
 import { cards } from './cards.js';
 import lastScenes from './data/lastScenes.json' with { type: 'json' };
 
-const scene = lastScenes[
-  Math.floor(Math.random() * lastScenes.length)
-];
-
 const drawButton = document.getElementById('drawButton');
 const cardsContainer = document.getElementById('cardsContainer');
 const resultButton = document.getElementById('resultButton');
@@ -16,14 +12,14 @@ const storyTitle = document.getElementById('storyTitle');
 const storyCards = document.getElementById('storyCards');
 const storyText = document.getElementById('storyText');
 
-// 5つのカテゴリーから1枚ずつ引く
+let currentCards = [];
+
+// 男性・アイテム・状況から1枚ずつ引く
 function drawCards() {
   const categories = [
-    'heroine',
     'hero',
-    'tragedy',
-    'stage',
-    'fate'
+    'item',
+    'tragedy'
   ];
 
   return categories.map(category => {
@@ -31,12 +27,17 @@ function drawCards() {
       card => card.category === category
     );
 
+    if (categoryCards.length === 0) {
+      console.error(`カテゴリー「${category}」のカードがありません`);
+      return null;
+    }
+
     const randomIndex = Math.floor(
       Math.random() * categoryCards.length
     );
 
     return categoryCards[randomIndex];
-  });
+  }).filter(Boolean);
 }
 
 function showCards(selectedCards) {
@@ -47,7 +48,6 @@ function showCards(selectedCards) {
     const cardElement = document.createElement('div');
     cardElement.className = 'playing-card';
 
-    // キーボードでもめくれるようにする
     cardElement.setAttribute('role', 'button');
     cardElement.setAttribute('tabindex', '0');
     cardElement.setAttribute('aria-label', '裏向きのカード。クリックしてめくる');
@@ -59,7 +59,7 @@ function showCards(selectedCards) {
           <p>薄幸ヒロイン幻想</p>
         </div>
         <div class="card-back rarity-${card.rarity}">
-  ${card.image ? `<img src="${card.image}" alt="${card.name}">` : ''}
+          ${card.image ? `<img src="${card.image}" alt="${card.name}">` : ''}
           <small>${card.rarity}</small>
           <h2>${card.name}</h2>
           <p>${card.description}</p>
@@ -68,7 +68,6 @@ function showCards(selectedCards) {
       </div>
     `;
 
-    // カードをめくる
     function flipCard() {
       if (cardElement.classList.contains('flipped')) {
         return;
@@ -76,7 +75,6 @@ function showCards(selectedCards) {
 
       cardElement.classList.add('flipped');
 
-      // 全部めくったら結果ボタンを表示
       const flippedCards =
         cardsContainer.querySelectorAll('.playing-card.flipped');
 
@@ -98,60 +96,54 @@ function showCards(selectedCards) {
   });
 }
 
-
-// ボタンを押したら5枚引く
+// 3枚引く
 drawButton.addEventListener('click', () => {
   currentCards = drawCards();
   showCards(currentCards);
 });
 
-// 結果ボタンを押したとき
-
-let currentCards = [];
-
+// 結果画面
 function showStory() {
-  // 結果画面を表示
   cardsContainer.classList.add('hidden');
   resultButton.classList.add('hidden');
   storyResult.classList.remove('hidden');
 
-  // 5枚のカードの合計ポイント
+  // 3枚の合計ポイント
   const totalPower = currentCards.reduce((total, card) => {
     return total + card.power;
   }, 0);
-// ランク判定
-let rank = '';
 
-if (totalPower >= 1000) {
-  rank = '伝説の薄幸';
-} else if (totalPower >= 800) {
-  rank = '悲劇のヒロイン';
-} else if (totalPower >= 500) {
-  rank = '薄幸の乙女';
-} else {
-  rank = '平凡な悲劇';
-}
+  // ランク判定（3枚用）
+  let rank = '';
 
-// ランク表示
-const rankElement = document.getElementById('totalRank');
-rankElement.textContent = rank;
+  if (totalPower >= 600) {
+    rank = '伝説の薄幸';
+  } else if (totalPower >= 450) {
+    rank = '悲劇のヒロイン';
+  } else if (totalPower >= 250) {
+    rank = '薄幸の乙女';
+  } else {
+    rank = '平凡な悲劇';
+  }
 
-// ランクに応じて演出を変更
-const rankStyles = {
-  '平凡な悲劇': 'rank-normal',
-  '薄幸の乙女': 'rank-sad',
-  '悲劇のヒロイン': 'rank-heroine',
-  '伝説の薄幸': 'rank-legend'
-};
+  const rankElement = document.getElementById('totalRank');
+  rankElement.textContent = rank;
 
-rankElement.className = rankStyles[rank];
+  const rankStyles = {
+    '平凡な悲劇': 'rank-normal',
+    '薄幸の乙女': 'rank-sad',
+    '悲劇のヒロイン': 'rank-heroine',
+    '伝説の薄幸': 'rank-legend'
+  };
 
-  // タイトルを仮に作る
-  const heroine = currentCards.find(card => card.category === 'ヒロイン');
+  rankElement.className = rankStyles[rank];
 
-  storyTitle.textContent = heroine
-    ? `${heroine.name}の最後の物語`
-    : '運命に翻弄された五枚の物語';
+  // タイトル
+  const hero = currentCards.find(card => card.category === 'hero');
+
+  storyTitle.textContent = hero
+    ? `${hero.name}の物語`
+    : '運命の三枚が導く物語';
 
   // 引いたカードを表示
   storyCards.innerHTML = '';
@@ -163,15 +155,14 @@ rankElement.className = rankStyles[rank];
   });
 
   // 仮の物語
-storyText.textContent =
-  '春の光が差し込む午後。\n' +
-  '彼女の運命は、静かに動き始めた。\n\n' +
-  '5枚のカードが導いた先に、どんな結末が待っているのだろう。';
+  storyText.textContent =
+    '三枚のカードが出会った。\n' +
+    'そこから、ひとつの物語が始まる。\n\n' +
+    'どんな結末が待っているのだろう。';
 
-// 合計ポイントを表示
-const score = document.getElementById('totalPower');
-score.textContent = `${totalPower} pt`;
-
+  // 合計ポイント
+  const score = document.getElementById('totalPower');
+  score.textContent = `${totalPower} pt`;
 }
 
 resultButton.addEventListener('click', showStory);
@@ -181,8 +172,6 @@ againButton.addEventListener('click', () => {
   storyResult.classList.add('hidden');
   cardsContainer.classList.remove('hidden');
 
-  const selectedCards = drawCards();
-  currentCards = selectedCards;
-  showCards(selectedCards);
+  currentCards = drawCards();
+  showCards(currentCards);
 });
-

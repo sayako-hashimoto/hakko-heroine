@@ -417,7 +417,7 @@ button {
 
 .playing-card .card-back h2 {
   position: absolute;
-  bottom: 42px;
+  bottom: 46px;
   left: 8px;
   right: 8px;
   margin: 0;
@@ -429,7 +429,7 @@ button {
 .playing-card .card-back p {
   display: block;
   position: absolute;
-  bottom: 12px;
+  bottom: 28px;
   left: 10px;
   right: 10px;
   margin: 0;
@@ -437,6 +437,8 @@ button {
   font-size: 11px;
   line-height: 1.4;
   text-shadow: 0 1px 4px black;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 6px;
 }
 
 .playing-card .card-back strong {
