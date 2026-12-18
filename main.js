@@ -1,7 +1,7 @@
-
 // カードデータ
-import { cards } from './cards.js';
-import lastScenes from './data/lastScenes.json' with { type: 'json' };
+import { cards } from './cards/data/cards.js';
+import { categories } from './cards/data/categories.js';
+import { specialStories } from './cards/data/specialStories.js';
 
 const drawButton = document.getElementById('drawButton');
 const cardsContainer = document.getElementById('cardsContainer');
@@ -14,15 +14,17 @@ const storyText = document.getElementById('storyText');
 
 let currentCards = [];
 
-// 男性・アイテム・状況から1枚ずつ引く
-function drawCards() {
-  const categories = [
-    'hero',
-    'item',
-    'tragedy'
-  ];
+// 今回引くカテゴリー
+const drawCategories = categories
+  .filter(category =>
+    ['hero', 'item', 'situation'].includes(category.id)
+  )
+  .map(category => category.id);
 
-  return categories.map(category => {
+
+  // カードを引く
+function drawCards() {
+  return drawCategories.map(category => {
     const categoryCards = cards.filter(
       card => card.category === category
     );
@@ -39,6 +41,7 @@ function drawCards() {
     return categoryCards[randomIndex];
   }).filter(Boolean);
 }
+
 
 function showCards(selectedCards) {
   cardsContainer.innerHTML = '';
@@ -102,41 +105,27 @@ drawButton.addEventListener('click', () => {
   showCards(currentCards);
 });
 
+
+function findSpecialStory(selectedCards) {
+  const selectedIds = selectedCards.map(card => card.id);
+
+  return specialStories.find(story => {
+    return story.requiredCards.length === selectedIds.length &&
+      story.requiredCards.every(id => selectedIds.includes(id));
+  });
+}
+
+
 // 結果画面
 function showStory() {
   cardsContainer.classList.add('hidden');
   resultButton.classList.add('hidden');
   storyResult.classList.remove('hidden');
 
-  // 3枚の合計ポイント
+  // 選んだカードの合計ポイント
   const totalPower = currentCards.reduce((total, card) => {
     return total + card.power;
   }, 0);
-
-  // ランク判定（3枚用）
-  let rank = '';
-
-  if (totalPower >= 600) {
-    rank = '伝説の薄幸';
-  } else if (totalPower >= 450) {
-    rank = '悲劇のヒロイン';
-  } else if (totalPower >= 250) {
-    rank = '薄幸の乙女';
-  } else {
-    rank = '平凡な悲劇';
-  }
-
-  const rankElement = document.getElementById('totalRank');
-  rankElement.textContent = rank;
-
-  const rankStyles = {
-    '平凡な悲劇': 'rank-normal',
-    '薄幸の乙女': 'rank-sad',
-    '悲劇のヒロイン': 'rank-heroine',
-    '伝説の薄幸': 'rank-legend'
-  };
-
-  rankElement.className = rankStyles[rank];
 
   // タイトル
   const hero = currentCards.find(card => card.category === 'hero');
@@ -154,15 +143,18 @@ function showStory() {
     storyCards.appendChild(item);
   });
 
-  // 仮の物語
-  storyText.textContent =
-    '三枚のカードが出会った。\n' +
-    'そこから、ひとつの物語が始まる。\n\n' +
-    'どんな結末が待っているのだろう。';
 
-  // 合計ポイント
-  const score = document.getElementById('totalPower');
-  score.textContent = `${totalPower} pt`;
+  // 特別な物語を検索
+  const specialStory = findSpecialStory(currentCards);
+
+  if (specialStory) {
+    storyTitle.textContent = specialStory.title;
+    storyText.textContent = specialStory.story;
+  } else {
+    storyTitle.textContent = '物語はまだ生まれない';
+    storyText.textContent = 'この組み合わせに特別な物語はありません。';
+  }
+
 }
 
 resultButton.addEventListener('click', showStory);

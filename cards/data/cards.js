@@ -1,91 +1,4 @@
-
-image: "images/gothic/forest-archer.webp"
-
 export const cards = [
-  // ヒロインカード
-  {
-    id: "heroine_001",
-    name: "病弱な美少女",
-    category: "heroine",
-    rarity: "SSR",
-    power: 150,
-    description: "儚く美しいヒロイン。",
-    image: "images/heroine_001.webp"
-  },
-  {
-    id: "heroine_002",
-    name: "余命わずかな令嬢",
-    category: "heroine",
-    rarity: "UR",
-    power: 250,
-    description: "限られた時間を生きる令嬢。",
-    image: "images/heroine_002.webp"
-  },
-  {
-    id: "heroine_003",
-    name: "孤独な転校生",
-    category: "heroine",
-    rarity: "SR",
-    power: 100,
-    description: "誰にも心を開かない転校生。",
-    image: "images/heroine_003.webp"
-  },
-  {
-    id: "heroine_004",
-    name: "幼なじみの少女",
-    category: "heroine",
-    rarity: "SR",
-    power: 100,
-    description: "長い時間を共有してきた少女。",
-    image: "images/heroine_004.webp"
-  },
-  {
-    id: "heroine_005",
-    name: "記憶を失った少女",
-    category: "heroine",
-    rarity: "SSR",
-    power: 150,
-    description: "大切な記憶をなくしてしまった少女。",
-    image: "images/heroine_005.webp"
-  },
-  {
-    id: "heroine_006",
-    name: "学園のマドンナ",
-    category: "heroine",
-    rarity: "R",
-    power: 50,
-    description: "誰もが憧れる学園の人気者。",
-    image: "images/heroine_006.webp"
-  },
-  {
-    id: "heroine_007",
-    name: "地味なクラスメート",
-    category: "heroine",
-    rarity: "R",
-    power: 50,
-    description: "目立たないけれど、心に残る少女。",
-    image: "images/heroine_007.webp"
-  },
-  {
-    id: "heroine_008",
-    name: "不治の病を抱えた天才少女",
-    category: "heroine",
-    rarity: "UR",
-    power: 250,
-    description: "才能と儚さをあわせ持つ少女。",
-    image: "images/heroine_008.webp"
-  },
-
-  // 男性ヒーローカード
-  // {
-  //   id: "hero_001",
-  //   name: "孤高の剣士",
-  //   category: "hero",
-  //   rarity: "SSR",
-  //   power: 150,
-  //   description: "誰にも心を開かない剣士。",
-  //   image: "images/hero_001.webp"
-  // },
   // {
   //   id: "hero_002",
   //   name: "学校一のイケメン",
@@ -154,7 +67,7 @@ export const cards = [
   {
     id: "tragedy_001",
     name: "余命半年",
-    category: "tragedy",
+    category: "situation",
     rarity: "SSR",
     power: 200,
     description: "残された時間は、あとわずか。",
@@ -163,7 +76,7 @@ export const cards = [
   {
     id: "tragedy_002",
     name: "不治の病",
-    category: "tragedy",
+    category: "situation",
     rarity: "SSR",
     power: 200,
     description: "治ることのない病を抱えている。",
@@ -172,7 +85,7 @@ export const cards = [
   {
     id: "tragedy_003",
     name: "記憶が消えていく",
-    category: "tragedy",
+    category: "situation",
     rarity: "SSR",
     power: 200,
     description: "大切な人の記憶さえ薄れていく。",
@@ -181,7 +94,7 @@ export const cards = [
   {
     id: "tragedy_004",
     name: "最後の夏",
-    category: "tragedy",
+    category: "situation",
     rarity: "SR",
     power: 100,
     description: "二度と戻らない最後の夏。",
@@ -190,7 +103,7 @@ export const cards = [
   {
     id: "tragedy_005",
     name: "失われた命",
-    category: "tragedy",
+    category: "situation",
     rarity: "UR",
     power: 300,
     description: "取り戻すことのできない別れ。",
@@ -199,7 +112,7 @@ export const cards = [
   {
     id: "tragedy_006",
     name: "永遠の別れ",
-    category: "tragedy",
+    category: "situation",
     rarity: "UR",
     power: 300,
     description: "もう二度と会うことはできない。",
@@ -208,7 +121,7 @@ export const cards = [
   {
     id: "tragedy_007",
     name: "身代わりの犠牲",
-    category: "tragedy",
+    category: "situation",
     rarity: "UR",
     power: 300,
     description: "誰かを救うために選んだ犠牲。",
@@ -217,7 +130,7 @@ export const cards = [
   {
     id: "tragedy_008",
     name: "叶わなかった約束",
-    category: "tragedy",
+    category: "situation",
     rarity: "SR",
     power: 100,
     description: "果たされることのなかった約束。",

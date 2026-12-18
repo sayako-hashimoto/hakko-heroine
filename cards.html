@@ -224,7 +224,7 @@
       <button class="filter-button active" data-filter="all">すべて</button>
       <button class="filter-button" data-filter="hero">男性</button>
       <button class="filter-button" data-filter="item">アイテム</button>
-      <button class="filter-button" data-filter="tragedy">状況</button>
+      <button class="filter-button" data-filter="situation">状況</button>
       <button class="filter-button" data-filter="other">その他</button>
     </nav>
 
@@ -242,7 +242,7 @@
     const categoryNames = {
       hero: '男性カード',
       item: 'アイテムカード',
-      tragedy: '状況カード',
+      situation: '状況カード',
       heroine: '旧ヒロインカード',
       stage: '舞台カード',
       fate: '運命カード'
@@ -251,7 +251,7 @@
     let currentFilter = 'all';
 
     function getGroup(card) {
-      if (['hero', 'item', 'tragedy'].includes(card.category)) return card.category;
+      if (['hero', 'item', 'situation'].includes(card.category)) return card.category;
       return 'other';
     }
 
@@ -309,7 +309,7 @@
       }
 
       const groups = currentFilter === 'all'
-        ? ['hero', 'item', 'tragedy', 'other']
+        ? ['hero', 'item', 'situation', 'other']
         : [currentFilter];
 
       for (const group of groups) {
