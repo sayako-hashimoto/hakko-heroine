@@ -65,77 +65,78 @@ export const cards = [
 
   // 悲劇カード
   {
-    id: "tragedy_001",
+    id: "situation_001",
     name: "余命半年",
     category: "situation",
     rarity: "SSR",
     power: 200,
     description: "残された時間は、あとわずか。",
-    image: "images/gothic/remaining-six-months.webp"
+    image: "images/situation/remaining-six-months.webp"
   },
   {
-    id: "tragedy_002",
-    name: "不治の病",
-    category: "situation",
-    rarity: "SSR",
-    power: 200,
-    description: "治ることのない病を抱えている。",
-    image: "images/tragedy_002.webp"
-  },
-  {
-    id: "tragedy_003",
-    name: "記憶が消えていく",
-    category: "situation",
-    rarity: "SSR",
-    power: 200,
-    description: "大切な人の記憶さえ薄れていく。",
-    image: "images/tragedy_003.webp"
-  },
-  {
-    id: "tragedy_004",
-    name: "最後の夏",
-    category: "situation",
-    rarity: "SR",
-    power: 100,
-    description: "二度と戻らない最後の夏。",
-    image: "images/tragedy_004.webp"
-  },
-  {
-    id: "tragedy_005",
-    name: "失われた命",
-    category: "situation",
-    rarity: "UR",
-    power: 300,
-    description: "取り戻すことのできない別れ。",
-    image: "images/tragedy_005.webp"
-  },
-  {
-    id: "tragedy_006",
-    name: "永遠の別れ",
-    category: "situation",
-    rarity: "UR",
-    power: 300,
-    description: "もう二度と会うことはできない。",
-    image: "images/tragedy_006.webp"
-  },
-  {
-    id: "tragedy_007",
-    name: "身代わりの犠牲",
-    category: "situation",
-    rarity: "UR",
-    power: 300,
-    description: "誰かを救うために選んだ犠牲。",
-    image: "images/tragedy_007.webp"
-  },
-  {
-    id: "tragedy_008",
-    name: "叶わなかった約束",
+    id: "situation_002",
+    name: "永遠の約束",
     category: "situation",
     rarity: "SR",
     power: 100,
     description: "果たされることのなかった約束。",
-    image: "images/tragedy_008.webp"
+    image: "images/situation/eternal-promise.webp"
   },
+  // {
+  //   id: "tragedy_008",
+  //   name: "不治の病",
+  //   category: "situation",
+  //   rarity: "SSR",
+  //   power: 200,
+  //   description: "治ることのない病を抱えている。",
+  //   image: "images/tragedy_002.webp"
+  // },
+  // {
+  //   id: "tragedy_003",
+  //   name: "記憶が消えていく",
+  //   category: "situation",
+  //   rarity: "SSR",
+  //   power: 200,
+  //   description: "大切な人の記憶さえ薄れていく。",
+  //   image: "images/tragedy_003.webp"
+  // },
+  // {
+  //   id: "tragedy_004",
+  //   name: "最後の夏",
+  //   category: "situation",
+  //   rarity: "SR",
+  //   power: 100,
+  //   description: "二度と戻らない最後の夏。",
+  //   image: "images/tragedy_004.webp"
+  // },
+  // {
+  //   id: "tragedy_005",
+  //   name: "失われた命",
+  //   category: "situation",
+  //   rarity: "UR",
+  //   power: 300,
+  //   description: "取り戻すことのできない別れ。",
+  //   image: "images/tragedy_005.webp"
+  // },
+  // {
+  //   id: "tragedy_006",
+  //   name: "永遠の別れ",
+  //   category: "situation",
+  //   rarity: "UR",
+  //   power: 300,
+  //   description: "もう二度と会うことはできない。",
+  //   image: "images/tragedy_006.webp"
+  // },
+  // {
+  //   id: "tragedy_007",
+  //   name: "身代わりの犠牲",
+  //   category: "situation",
+  //   rarity: "UR",
+  //   power: 300,
+  //   description: "誰かを救うために選んだ犠牲。",
+  //   image: "images/tragedy_007.webp"
+  // },
+
 
   // 舞台・演出カード
   {
@@ -200,15 +201,6 @@ export const cards = [
     power: 50,
     description: "秘密を隠した古い洋館。",
     image: "images/stage_007.webp"
-  },
-  {
-    id: "stage_008",
-    name: "赤いバラ",
-    category: "stage",
-    rarity: "SR",
-    power: 100,
-    description: "愛と運命を象徴する一輪の花。",
-    image: "images/stage_008.webp"
   },
 
   // 運命カード
@@ -345,7 +337,7 @@ export const cards = [
   category: "hero",
   rarity: "SR",
   power: 100,
-  description: "若くしてIT企業を率いる敏腕社長。仕事の話ばかりしている。",
+  description: "若くしてIT企業を率いる敏腕社長。仕事の話ばかりしている。目立つのが大好き",
   image: "images/modern/it-president.webp"
 },
 {
@@ -396,7 +388,7 @@ export const cards = [
   },
   {
     id: "item_bouquet",
-    name: "花束",
+    name: "野の花の花束",
     category: "item",
     rarity: "SSR",
     power: 200,
@@ -411,5 +403,14 @@ export const cards = [
     power: 200,
     description: "小さな箱を開くと、懐かしく切ない旋律が流れ出す。",
     image: "images/items/music-box.webp"
+  },
+    {
+    id: "item_rose",
+    name: "バラの花",
+    category: "item",
+    rarity: "SR",
+    power: 100,
+    description: "愛と運命を象徴する一輪の花。",
+    image: "images/items/rose.webp"
   }
 ];

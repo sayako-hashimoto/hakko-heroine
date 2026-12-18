@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -10,26 +9,35 @@
 <body>
 
   <main class="game">
-    <h1>薄幸ヒロイン幻想</h1>
+    <img class="title-logo" src="images/title-logo.webp" alt="薄幸ヒロイン幻想">
     <p class="subtitle">あなたの悲劇を完成させてください</p>
 
-    <button id="drawButton">運命の5枚を引く</button>
-
     <div class="cards-container" id="cardsContainer">
-      <!-- ここに5枚のカードが表示される -->
+      <!-- ここに3枚のカードが表示される -->
     </div>
-    <button id="resultButton" class="hidden">
-      運命を紡ぐ
-    </button>
+    <p class="hint" id="hint">男性・アイテム・状況の3枚を引きます</p>
 
     <section id="storyResult" class="hidden">
+      <div class="divider">✧ ✧ ✧</div>
       <h2 id="storyTitle"></h2>
-      <div id="storyCards"></div>
-
       <p id="storyText"></p>
-      <button id="againButton">もう一度運命を引く</button>
     </section>
   </main>
+
+  <!-- めくったカードを大きく見るための画面 -->
+  <div id="cardOverlay" class="hidden" role="button" aria-label="タップして閉じる">
+    <div id="overlayCard">
+      <div id="overlayCaption"></div>
+    </div>
+    <p class="overlay-hint">タップして戻る</p>
+  </div>
+
+  <!-- 操作ボタンは常に画面下の同じ場所 -->
+  <div class="action-bar">
+    <button id="drawButton">運命の3枚を引く</button>
+    <button id="resultButton" class="hidden">運命を紡ぐ</button>
+    <button id="againButton" class="hidden">もう一度引く</button>
+  </div>
 
   <script type="module" src="./main.js"></script>
 </body>
